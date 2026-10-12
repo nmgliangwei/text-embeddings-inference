@@ -9,8 +9,8 @@
   - [Issue Feedback](https://gitcode.com/Ascend/text-embeddings-inference/issues)
   - [text-embeddings-inference Code](https://gitcode.com/Ascend/text-embeddings-inference)
   - [text-embeddings-inference API Reference](https://huggingface.github.io/text-embeddings-inference/)
-  - [Image Repository](https://www.hiascend.com/developer/ascendhub/detail/07a016975cc341f3a5ae131f2b52399d)
-  - [Community](https://www.hiascend.com/)
+  - [Image Repository](https://www.hiascend.com/en/developer/ascendhub/detail/07a016975cc341f3a5ae131f2b52399d)
+  - [Community](https://www.hiascend.com/en)
 
 ## Overview
 This image is based on text embedding inference and is adapted for Huawei NPU cards to provide service interfaces such as embedding and reranker. The interfaces are compatible with the open-source text embedding inference and support models such as embedding, reranker, and Sequence Classification. By default, this image runs as the regular user `HwHiAiUser`.
@@ -46,7 +46,7 @@ Tags follow this pattern:
 
 #### Install Driver
 
-An Atlas NPU driver compatible with the container's CANN version must be installed on the host. See the [CANN Compatibility Matrix](https://www.hiascend.com/document) for driver ↔ CANN version mapping.
+An Atlas NPU driver compatible with the container's CANN version must be installed on the host. See the [CANN Compatibility Matrix](https://www.hiascend.com/en/document) for driver ↔ CANN version mapping.
 
 ---
 
@@ -102,7 +102,7 @@ docker run -itd \
 
 #### **Parameter Description**
 - The `MODEL_DIR` environment variable indicates the directory on the host machine where the model is stored. Before running the container, the model weight files need to be downloaded and stored in this directory.
-- `PYTORCH_NPU_ALLOC_CONF` NPU memory block allows splitting up to a limit, for more information please check the [link](https://www.hiascend.com/document/detail/zh/Pytorch/2600/comref/Envvariables/docs/zh/environment_variable_reference/PYTORCH_NPU_ALLOC_CONF.md)
+- `PYTORCH_NPU_ALLOC_CONF` NPU memory block allows splitting up to a limit, for more information please check the [link](https://www.hiascend.com/document/detail/en/Pytorch/2600/comref/Envvariables/docs/zh/environment_variable_reference/PYTORCH_NPU_ALLOC_CONF.md)
 - Please replace `<user>`、`<tag>`、`<model_name>`、`<listen_ip>`、`<listen_port>` with actual values according to your situation.
 - Please ensure that the model files on the host machine match `<model name>`.
 - The container runs by default as the regular user `HwHiAiUser`. Please make sure the HwHiAiUser has read and write permissions for the models on the host. If you need to specify a different user, add the `-u <user>` parameter when running the container.
