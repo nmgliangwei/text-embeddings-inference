@@ -65,6 +65,10 @@ directories:
   type: upstream
 - path: ./tests/
   type: source
+- path: ./docs/
+  type: docs
+- path: ./docker/
+  type: packaging
 files:
 - path: ./backends/Cargo.toml
   type: upstream
@@ -268,3 +272,11 @@ files:
   type: upstream
 - path: ./backends/src/lib.rs
   type: upstream
+- path: ./CODE_OF_CONDUCT.md
+  type: docs
+- path: ./CONTRIBUTING.md
+  type: docs
+- path: ./README.md
+  type: docs
+- path: ./README_en.md
+  type: docs
