@@ -124,7 +124,7 @@ class DefaultModel(Model):
         if self.unused_token_ids_tensor.numel() > 0:
             all_token_weights[:, self.unused_token_ids_tensor] = 0
 
-        cpu_weights = all_token_weights.detach().cpu().numpy()
+        cpu_weights = all_token_weights.detach()
 
         return [Embedding(values=cpu_weights[i].tolist()) for i in range(batch_size)]
 
