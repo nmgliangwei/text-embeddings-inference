@@ -36,4 +36,4 @@ jobs:
           push: true
           tags: |
             quay.io/liangwei/mis-tei:910b-latest
-            quay.io/liangwei/mis-tei:26.0.2-910b-ubuntu22.04-py3.11
+            quay.io/liangwei/mis-tei:26.0.3-910b-ubuntu22.04-py3.11
