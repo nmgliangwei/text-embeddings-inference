@@ -119,12 +119,14 @@ class DefaultModel(Model):
         all_token_weights = torch.zeros(
             (batch_size, self.vocab_size), dtype=token_weights.dtype
         )
-        all_token_weights.scatter_(1, batch.input_ids.cpu(), token_weights)
+        all_token_weights.scatter_reduce_(
+            1, batch.input_ids.cpu(), token_weights, reduce="amax"
+        )
 
         if self.unused_token_ids_tensor.numel() > 0:
             all_token_weights[:, self.unused_token_ids_tensor] = 0
 
-        cpu_weights = all_token_weights.detach().cpu().numpy()
+        cpu_weights = all_token_weights.detach()
 
         return [Embedding(values=cpu_weights[i].tolist()) for i in range(batch_size)]
 

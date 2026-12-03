@@ -1,0 +1,282 @@
+# opensource-repo-layout.yaml (v2)
+# 自动生成 - 代码来源分析工具
+#
+# 项目: Ascend/text-embeddings-inference
+# 上游社区代码: 121 | 修改的上游: 13 | 业务代码: 11 | 总计: 145
+#
+# 目录配置原则:
+#   - 配置 ./* 这一层目录
+#   - 全部是上游文件 → upstream
+#   - 存在业务文件 → source
+#   - 顶层配了 upstream，下层不再配置
+#   - source 目录中的上游文件单独配置
+#
+# 汇聚过程:
+#   (上游=上游社区文件, 业务=业务文件, 代码=代码文件数)
+#   根目录散落文件 → ✗ source (上游:4, 业务:1, 代码:5, 共:5)
+#   ./.cargo/ → ✓ upstream (上游:1, 业务:0, 代码:1, 共:1)
+#   ./backends/ → ✗ source (上游:101, 业务:5, 代码:106, 共:106)
+#     └─ candle/ → upstream (上游:64, 业务:0, 代码:64, 共:64)
+#     └─ core/ → upstream (上游:2, 业务:0, 代码:2, 共:2)
+#     └─ grpc-client/ → upstream (上游:4, 业务:0, 代码:4, 共:4)
+#     └─ grpc-metadata/ → upstream (上游:2, 业务:0, 代码:2, 共:2)
+#     └─ ort/ → upstream (上游:2, 业务:0, 代码:2, 共:2)
+#     └─ python/ → source (上游:24, 业务:5, 代码:29, 共:29)
+#     └─ src/ → upstream (上游:2, 业务:0, 代码:2, 共:2)
+#   ./build/ → ✗ source (上游:0, 业务:1, 代码:1, 共:1)
+#   ./core/ → ✓ upstream (上游:6, 业务:0, 代码:6, 共:6)
+#   ./integration_tests/ → ✓ upstream (上游:3, 业务:0, 代码:3, 共:3)
+#   ./load_tests/ → ✓ upstream (上游:3, 业务:0, 代码:3, 共:3)
+#   ./pre-commit/ → ✗ source (上游:0, 业务:1, 代码:1, 共:1)
+#   ./router/ → ✓ upstream (上游:16, 业务:0, 代码:16, 共:16)
+#   ./tests/ → ✗ source (上游:0, 业务:3, 代码:3, 共:3)
+#
+
+project: Ascend/text-embeddings-inference
+version: '2.0'
+directories:
+- path: ./.cargo/
+  type: upstream
+- path: ./backends/
+  type: source
+- path: ./backends/candle/
+  type: upstream
+- path: ./backends/core/
+  type: upstream
+- path: ./backends/grpc-client/
+  type: upstream
+- path: ./backends/grpc-metadata/
+  type: upstream
+- path: ./backends/ort/
+  type: upstream
+- path: ./backends/src/
+  type: upstream
+- path: ./build/
+  type: source
+- path: ./core/
+  type: upstream
+- path: ./integration_tests/
+  type: upstream
+- path: ./load_tests/
+  type: upstream
+- path: ./pre-commit/
+  type: source
+- path: ./router/
+  type: upstream
+- path: ./tests/
+  type: source
+- path: ./docs/
+  type: docs
+- path: ./docker/
+  type: packaging
+files:
+- path: ./backends/Cargo.toml
+  type: upstream
+- path: ./backends/candle/Cargo.toml
+  type: upstream
+- path: ./backends/candle/build.rs
+  type: upstream
+- path: ./backends/candle/src/alibi.rs
+  type: upstream
+- path: ./backends/candle/src/compute_cap.rs
+  type: upstream
+- path: ./backends/candle/src/flash_attn.rs
+  type: upstream
+- path: ./backends/candle/src/layers/cublaslt.rs
+  type: upstream
+- path: ./backends/candle/src/layers/index_select.rs
+  type: upstream
+- path: ./backends/candle/src/layers/layer_norm.rs
+  type: upstream
+- path: ./backends/candle/src/layers/linear.rs
+  type: upstream
+- path: ./backends/candle/src/layers/mod.rs
+  type: upstream
+- path: ./backends/candle/src/layers/rms_norm.rs
+  type: upstream
+- path: ./backends/candle/src/layers/rotary.rs
+  type: upstream
+- path: ./backends/candle/src/lib.rs
+  type: upstream
+- path: ./backends/candle/src/models/bert.rs
+  type: upstream
+- path: ./backends/candle/src/models/debertav2.rs
+  type: upstream
+- path: ./backends/candle/src/models/dense.rs
+  type: upstream
+- path: ./backends/candle/src/models/distilbert.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_bert.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_distilbert.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_gte.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_jina.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_jina_code.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_mistral.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_modernbert.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_nomic.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_qwen2.rs
+  type: upstream
+- path: ./backends/candle/src/models/flash_qwen3.rs
+  type: upstream
+- path: ./backends/candle/src/models/gemma3.rs
+  type: upstream
+- path: ./backends/candle/src/models/gte.rs
+  type: upstream
+- path: ./backends/candle/src/models/jina.rs
+  type: upstream
+- path: ./backends/candle/src/models/jina_code.rs
+  type: upstream
+- path: ./backends/candle/src/models/llama.rs
+  type: upstream
+- path: ./backends/candle/src/models/mistral.rs
+  type: upstream
+- path: ./backends/candle/src/models/mod.rs
+  type: upstream
+- path: ./backends/candle/src/models/modernbert.rs
+  type: upstream
+- path: ./backends/candle/src/models/mpnet.rs
+  type: upstream
+- path: ./backends/candle/src/models/nomic.rs
+  type: upstream
+- path: ./backends/candle/src/models/pplx1.rs
+  type: upstream
+- path: ./backends/candle/src/models/qwen2.rs
+  type: upstream
+- path: ./backends/candle/src/models/qwen3.rs
+  type: upstream
+- path: ./backends/candle/tests/common.rs
+  type: upstream
+- path: ./backends/candle/tests/test_bert.rs
+  type: upstream
+- path: ./backends/candle/tests/test_debertav2.rs
+  type: upstream
+- path: ./backends/candle/tests/test_dense.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_bert.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_gte.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_jina.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_jina_code.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_mistral.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_nomic.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_pplx1.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_qwen2.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_qwen3.rs
+  type: upstream
+- path: ./backends/candle/tests/test_flash_voyage_nano.rs
+  type: upstream
+- path: ./backends/candle/tests/test_gemma3.rs
+  type: upstream
+- path: ./backends/candle/tests/test_gte.rs
+  type: upstream
+- path: ./backends/candle/tests/test_jina.rs
+  type: upstream
+- path: ./backends/candle/tests/test_jina_code.rs
+  type: upstream
+- path: ./backends/candle/tests/test_modernbert.rs
+  type: upstream
+- path: ./backends/candle/tests/test_mpnet.rs
+  type: upstream
+- path: ./backends/candle/tests/test_nomic.rs
+  type: upstream
+- path: ./backends/candle/tests/test_pplx1.rs
+  type: upstream
+- path: ./backends/candle/tests/test_qwen3.rs
+  type: upstream
+- path: ./backends/candle/tests/test_voyage_nano.rs
+  type: upstream
+- path: ./backends/core/Cargo.toml
+  type: upstream
+- path: ./backends/core/src/lib.rs
+  type: upstream
+- path: ./backends/grpc-client/Cargo.toml
+  type: upstream
+- path: ./backends/grpc-client/build.rs
+  type: upstream
+- path: ./backends/grpc-client/src/client.rs
+  type: upstream
+- path: ./backends/grpc-client/src/lib.rs
+  type: upstream
+- path: ./backends/grpc-metadata/Cargo.toml
+  type: upstream
+- path: ./backends/grpc-metadata/src/lib.rs
+  type: upstream
+- path: ./backends/ort/Cargo.toml
+  type: upstream
+- path: ./backends/ort/src/lib.rs
+  type: upstream
+- path: ./backends/python/Cargo.toml
+  type: upstream
+- path: ./backends/python/server/pyproject.toml
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/__init__.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/cli.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/__init__.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/classification_model.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/default_model.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/flash_bert.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/flash_mistral.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/flash_qwen3.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/jinaBert_model.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/masked_model.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/model.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/pooling.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/models/types.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/server.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/utils/__init__.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/utils/device.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/utils/flash_attn.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/utils/interceptor.py
+  type: upstream
+- path: ./backends/python/server/text_embeddings_server/utils/tracing.py
+  type: upstream
+- path: ./backends/python/src/lib.rs
+  type: upstream
+- path: ./backends/python/src/logging.rs
+  type: upstream
+- path: ./backends/python/src/management.rs
+  type: upstream
+- path: ./backends/src/dtype.rs
+  type: upstream
+- path: ./backends/src/lib.rs
+  type: upstream
+- path: ./CODE_OF_CONDUCT.md
+  type: docs
+- path: ./CONTRIBUTING.md
+  type: docs
+- path: ./README.md
+  type: docs
+- path: ./README_en.md
+  type: docs
