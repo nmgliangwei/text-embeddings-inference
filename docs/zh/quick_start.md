@@ -67,7 +67,7 @@
 ## 步骤 4： 服务请求测试
 访问服务,获得向量结果
    ```bash
-   curl 127.0.0.1:8080/v1/embeddings \
+   curl 127.0.0.1:8000/v1/embeddings \
        -X POST \
        -d '{"input":["The capital of China is Beijing."]}' \
        -H 'Content-Type: application/json'
